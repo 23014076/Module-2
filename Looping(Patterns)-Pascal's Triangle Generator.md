@@ -28,26 +28,26 @@ To write a Python program that generates **Pascal's Triangle** using numbers. Th
 
 ## 🧪 Program
 ```
-import math
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
 
-rows = int(input("Enter the number of rows: "))
+def combination(n, k):
+    return factorial(n) // (factorial(k) * factorial(n - k))
 
-for n in range(rows):
-    print(" " * (rows - n), end="")
-    for k in range(n + 1):
-        val = math.factorial(n) // (math.factorial(k) * math.factorial(n - k))
-        print(val, end=" ")
+num_rows = int(input("Enter number of rows: "))
+
+for i in range(num_rows):
+    print(' ' * (num_rows - i - 1), end='')
+    for j in range(i + 1):
+        print(combination(i, j), end=' ')
     print()
 ```
 
 ## Sample Output
-```
-Enter the number of rows: 5
-     1 
-    1 1 
-   1 2 1 
-  1 3 3 1 
- 1 4 6 4 1
-```
+<img width="201" height="225" alt="image" src="https://github.com/user-attachments/assets/0981e0cf-d655-4137-896b-312886c53fc3" />
+
 ## Result
-The Python program to generate and display Pascal's Triangle up to the user-specified number of rows using the combination formula has been executed successfully.
+Thus, the program has been successfully executed
+
